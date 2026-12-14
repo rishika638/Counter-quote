@@ -1,0 +1,20 @@
+
+services:
+  api:
+    build: ./backend
+    ports:
+      - "5080:5080"
+    volumes:
+      - counterquote-data:/data
+
+  web:
+    build: ./frontend
+    ports:
+      - "5173:5173"
+    environment:
+      API_PROXY_TARGET: http://api:5080
+    depends_on:
+      - api
+
+volumes:
+  counterquote-data:
